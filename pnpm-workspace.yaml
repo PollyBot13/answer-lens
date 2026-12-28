@@ -1,0 +1,8 @@
+packages:
+  - .
+# solid-js declares a range, but the reviewed signals patch is version-specific.
+overrides:
+  "@solidjs/signals": "2.0.0-rc.18"
+patchedDependencies:
+  "@solidjs/web@2.0.0-rc.18": patches/@solidjs__web@2.0.0-rc.18.patch
+  "@solidjs/signals@2.0.0-rc.18": patches/@solidjs__signals@2.0.0-rc.18.patch

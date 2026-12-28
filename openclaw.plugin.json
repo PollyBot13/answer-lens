@@ -1,0 +1,30 @@
+{
+  "id": "answer-lens",
+  "name": "Answer Lens",
+  "description": "Adjust the length and technical depth of answers in a separate OpenClaw sidebar.",
+  "enabledByDefault": false,
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "gatewayMethodDispatch": [
+      "authenticated-request"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "model": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional provider/model override for faster rewrites (requires plugins.entries.answer-lens.llm.allowModelOverride)."
+      },
+      "reasoning": {
+        "type": "string",
+        "enum": ["auto", "off", "minimal", "low", "default"],
+        "description": "Reasoning effort for rewrites. Default 'auto' requests the lowest level supported by the model."
+      }
+    }
+  }
+}
