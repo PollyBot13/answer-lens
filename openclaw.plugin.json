@@ -1,7 +1,7 @@
 {
   "id": "answer-lens",
   "name": "Answer Lens",
-  "description": "Adjust the length and technical depth of answers in a separate OpenClaw sidebar.",
+  "description": "Shorten an OpenClaw reply, simplify the wording or translate it without changing your chat.",
   "enabledByDefault": false,
   "activation": {
     "onStartup": true

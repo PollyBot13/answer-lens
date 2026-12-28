@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+Add a narrated demo and a shorter getting-started guide. No runtime changes.
+
 ## 0.3.1
 
 Move the full-width Answer Lens button into the session menu as **Answer Lens:

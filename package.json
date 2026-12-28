@@ -1,7 +1,7 @@
 {
   "name": "@pollybot13/answer-lens",
-  "version": "0.3.1",
-  "description": "Adjust the length and technical depth of answers in a separate OpenClaw sidebar.",
+  "version": "0.3.2",
+  "description": "Shorten an OpenClaw reply, simplify the wording or translate it without changing your chat.",
   "license": "MIT",
   "type": "module",
   "scripts": {
