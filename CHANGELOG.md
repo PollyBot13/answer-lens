@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+Move the full-width Answer Lens button into the session menu as **Answer Lens:
+Follow latest** when per-message actions are available. Keep the header button
+on older clients.
+
 ## 0.3.0
 
 First public build. Read the latest answer from the conversation header,

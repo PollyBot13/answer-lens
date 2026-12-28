@@ -617,21 +617,38 @@ export default defineControlUiPlugin({
     const reader: Reader = { sync: new Set() };
     const mount = createMount(reader);
     const panel = host.ui.registerPanel({ id: "reader", label: "Answer Lens", mount });
-    const action = host.ui.registerAction({
-      id: "open-reader",
-      label: "Answer Lens",
-      placement: "header",
-      run: ({ sessionKey, agentId, host: scoped }) => {
-        (scoped ?? host).ui.openPanel("reader", { sessionKey, agentId });
-        reader.selection = undefined;
-        reader.sync.forEach((sync) => sync());
-      },
-    });
+    const registerLatest = (placement: "header" | "session") =>
+      host.ui.registerAction({
+        id: placement === "header" ? "open-reader" : "follow-latest",
+        label: placement === "header" ? "Answer Lens" : "Answer Lens: Follow latest",
+        placement,
+        run: ({ sessionKey, agentId, host: scoped }) => {
+          (scoped ?? host).ui.openPanel("reader", { sessionKey, agentId });
+          reader.selection = undefined;
+          reader.sync.forEach((sync) => sync());
+        },
+      });
+    let removeLatest: (() => void) | undefined = registerLatest("header");
+    let hasMessageActions = false;
     const message = host.ui.registerAction({
       id: "read-answer",
       placement: "message",
       label: "Answer Lens",
       icon: "search",
+      resolve: ({ sessionKey, messageId }) => {
+        // Older clients accept the registration but never resolve it for an answer.
+        // Move the shortcut once, outside the host's render, and only while active.
+        if (!hasMessageActions && sessionKey?.trim() && messageId?.trim()) {
+          hasMessageActions = true;
+          queueMicrotask(() => {
+            if (!removeLatest) return;
+            const removeHeader = removeLatest;
+            removeLatest = registerLatest("session");
+            removeHeader();
+          });
+        }
+        return {};
+      },
       run: ({ sessionKey, agentId, messageId, host: scoped, signal }) => {
         if (!messageId?.trim() || signal.aborted) return;
         const key = host.sessions.normalizeKey(sessionKey);
@@ -648,7 +665,8 @@ export default defineControlUiPlugin({
     });
     return () => {
       message();
-      action();
+      removeLatest?.();
+      removeLatest = undefined;
       panel();
     };
   },

@@ -1,6 +1,6 @@
 {
   "name": "@pollybot13/answer-lens",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Adjust the length and technical depth of answers in a separate OpenClaw sidebar.",
   "license": "MIT",
   "type": "module",

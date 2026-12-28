@@ -5,10 +5,12 @@ OpenClaw session sidebar. The original answer and conversation history stay unch
 Answer Lens leaves the standard trailing model and context bar out of both
 **Original** and the text sent for rewriting or translation.
 
-Open **Answer Lens** in the conversation header to follow the latest answer.
-On hosts with per-message actions, choose **Answer Lens** under a saved answer
-(or in its **…** menu) to stay on that answer as new replies arrive.
-Return to the header shortcut to follow the conversation again.
+Choose **Answer Lens** under a saved answer (or in its **…** menu) to stay
+on that answer as new replies arrive. Once OpenClaw offers this action, the
+wide header button disappears. Choose **Answer Lens: Follow latest** in the
+session menu to follow new replies. On clients without per-message actions,
+use **Answer Lens** in the conversation header instead.
+
 The reading appears under two
 compact length/depth sliders. Releasing a slider generates a reading; **Original**
 restores the source immediately. Short/plain are on the left; full/technical on the right.
@@ -16,7 +18,7 @@ A grey checkmark means the reading is ready. Hover over it for the reading type
 and model. A red ring replaces it while busy. In narrow panels the sliders
 move below the buttons.
 
-In header mode the panel automatically follows the latest completed assistant answer in the
+When following new replies, the panel shows the latest completed assistant answer in the
 current discussion, retaining your live length/depth choice for new answers.
 Unchanged history events do not reset a reading or trigger another rewrite.
 Open **Reading settings** with the gear next to **Original**. Choose an
@@ -56,7 +58,7 @@ Gateway methods as the signed-in user to read answers and list models.
 It uses isolated model completions for rewrites.
 
 ```sh
-openclaw plugins install clawhub:@pollybot13/answer-lens@0.3.0 --accept-capabilities
+openclaw plugins install clawhub:@pollybot13/answer-lens@0.3.1 --accept-capabilities
 openclaw plugins enable answer-lens
 ```
 
@@ -85,7 +87,7 @@ available in 2026.12.24-beta.1 and absent from stable 2026.12.22.
   are not supported. Source reads use the signed-in caller's history access.
 - The source must be a completed assistant answer with a persisted identity, at
   most 32,000 characters. Commentary, thinking/tool-only output, and truncated
-  answers are excluded. In header mode the panel follows the latest eligible answer in the recent history window.
+  answers are excluded. Follow latest uses the most recent eligible answer in the recent history window.
 - Each rewrite uses the original source, never another rewrite. Source revision
   and session identity are checked before and after inference. Revoked access,
   changed sources, disconnects, and obsolete UI requests cannot publish a result.
@@ -109,6 +111,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm test
 pnpm build
 node scripts/check-language.mjs
+node scripts/check-actions.mjs
 node scripts/package.mjs /path/to/new-package-directory
 cd /path/to/new-package-directory
 npm pack
